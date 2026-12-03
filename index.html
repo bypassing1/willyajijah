@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Wedding of Willy &amp; Ajijah</title>
-<meta name="description" content="Sabtu, 19 Desember 2026 · Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.">
+<meta name="description" content="Sabtu, 09 Januari 2027 · Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di hari bahagia kami.">
 
 <!-- Preview WhatsApp: ganti URL og:image dengan domain kamu -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Wedding of Willy &amp; Ajijah">
-<meta property="og:description" content="Sabtu, 19 Desember 2026 · Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir.">
+<meta property="og:description" content="Sabtu, 09 Januari 2027 · Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir.">
 <meta property="og:image" content="https://willyajijah.vercel.app/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,10 +49,11 @@ button{font:inherit;color:inherit}
 
 /* ---------- Kolom konten ---------- */
 .wrap{position:relative;z-index:2;max-width:var(--col);margin:0 auto}
-section{padding:34px 18px;position:relative}
+section{padding:8px 18px;position:relative}
+#prayer,#couple,#event,#gallery-sec,#wishes-sec,#gift,#thanks,#events{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 24px;text-align:center;
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.card + .card{margin-top:16px}
+.card > .orn:last-child{margin-bottom:0}
 .label{font:400 .7rem var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--gold-2);line-height:1.1}
 h2{font-size:2.6rem;margin:6px 0 18px}
@@ -115,21 +116,12 @@ p{color:var(--muted);font-size:.95rem}
 .countdown span{font:400 .62rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .event-date{font:300 .85rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
 .event-time{font-family:var(--display);font-size:1.5rem;color:var(--gold)}
-.venue{margin:14px 0 22px}
+.venue{margin:14px 0 18px}
+.map{display:block;width:100%;height:220px;border:1px solid var(--line);border-radius:14px;margin:0 0 20px;filter:grayscale(.4) contrast(.95)}
 .venue strong{display:block;font:500 1rem var(--serif);color:var(--ink)}
 .swatches{display:flex;justify-content:center;gap:16px;margin-top:20px}
 .swatches div{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 .72rem var(--sans);letter-spacing:.1em;color:var(--muted)}
 .swatches i{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold)}
-
-/* ---------- Love story ---------- */
-.timeline{text-align:left;position:relative;margin-top:10px;padding-left:28px}
-.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),transparent)}
-.tl{position:relative;padding-bottom:26px}
-.tl:last-child{padding-bottom:0}
-.tl::before{content:"";position:absolute;left:-27px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(217,185,138,.14)}
-.tl small{font:400 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.tl h4{font:400 1.45rem var(--display);color:var(--gold-2);margin:2px 0 4px}
-.tl p{font-size:.9rem}
 
 /* ---------- Galeri ---------- */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
@@ -172,7 +164,7 @@ textarea{min-height:100px;resize:vertical}
 .acc p{margin-bottom:14px}
 
 /* ---------- Penutup ---------- */
-#thanks{min-height:90svh;display:flex;align-items:flex-end;padding-bottom:120px}
+#thanks{padding-bottom:110px}
 #thanks .card{width:100%}
 .closing-names{font-size:3rem;margin:8px 0 2px}
 
@@ -323,19 +315,9 @@ textarea{min-height:100px;resize:vertical}
     <div id="events"></div>
     <div class="card rv">
       <p class="label">Dress Code</p>
-      <h2 style="font-size:2.2rem">Busana</h2>
+      <h2>Busana</h2>
       <p class="italic" data-f="dressCode.note"></p>
       <div class="swatches" id="swatches"></div>
-    </div>
-  </section>
-
-  <!-- KISAH -->
-  <section id="story" data-bg="1">
-    <div class="card rv">
-      <p class="label">Perjalanan Kami</p>
-      <h2>Kisah Cinta</h2>
-      <div class="timeline" id="timeline"></div>
-      <div class="orn"><svg><use href="#sprig"/></svg></div>
     </div>
   </section>
 
@@ -426,36 +408,27 @@ textarea{min-height:100px;resize:vertical}
    ========================================================= */
 const CONFIG = {
   couple: ["Willy", "Ajijah"],
-  dateISO: "2026-12-19T08:00:00+07:00",
-  dateShort: "19 . 12 . 2026",
+  dateISO: "2027-01-09T09:00:00+07:00",
+  dateShort: "09 . 01 . 2027",
   quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
   quoteSource: "QS. Ar-Rum : 21",
 
-  groom: { nickname:"Willy", fullName:"Willy Muhammad", parents:"Putra dari Bapak (Nama Ayah) & Ibu (Nama Ibu)",
+  groom: { nickname:"Willy", fullName:"Willy Muhammad", parents:"Putra ke-2 dari Bapak Witno Suharto (Alm.) & Ibu Ngatinah",
            photo:"images/groom.jpg", instagram:"" },      // isi username IG tanpa @, atau kosongkan
-  bride: { nickname:"Ajijah", fullName:"Nur Hajijah", parents:"Putri dari Bapak (Nama Ayah) & Ibu (Nama Ibu)",
+  bride: { nickname:"Ajijah", fullName:"Nur Hajijah", parents:"Putri ke-4 dari Bapak Sunarto & Ibu Neneng",
            photo:"images/bride.jpg", instagram:"" },
 
   events: [
-    { name:"Akad Nikah", date:"Sabtu, 19 Desember 2026", time:"08.00 – 10.00 WIB",
-      start:"20261219T010000Z", end:"20261219T030000Z",           // UTC (WIB - 7 jam), untuk kalender
-      place:"Masjid Al-Ikhlas", address:"Jl. Melati No. 12, Kebayoran Baru, Jakarta Selatan",
-      maps:"https://maps.google.com/?q=Masjid+Al-Ikhlas+Jakarta" },
-    { name:"Resepsi", date:"Sabtu, 19 Desember 2026", time:"11.00 – 14.00 WIB",
-      start:"20261219T040000Z", end:"20261219T070000Z",
-      place:"Gedung Serbaguna Mawar", address:"Jl. Mawar Raya No. 5, Kebayoran Baru, Jakarta Selatan",
-      maps:"https://maps.google.com/?q=Gedung+Serbaguna+Jakarta" }
+    { name:"Akad Nikah", date:"Sabtu, 09 Januari 2027", time:"09.00 WIB – Selesai",
+      start:"20270109T020000Z", end:"20270109T050000Z",           // UTC (WIB - 7 jam), untuk kalender
+      place:"Kp. Kebalen Kelapa 3", address:"RT 002/RW 001, Kel. Kebalen, Kec. Babelan, Bekasi",
+      maps:"https://maps.google.com/?q=-6.17539,107.043537",
+      embed:"https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3966.666444954312!2d107.043537!3d-6.175389999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMTAnMzEuNCJTIDEwN8KwMDInMzYuNyJF!5e0!3m2!1sen!2sid!4v1796308833127!5m2!1sen!2sid" }
   ],
+
 
   dressCode: { note:"Kami mengundang Anda tampil elegan dengan nuansa warna berikut.",
                colors:[["Burgundy","#6e1426"],["Krem","#efe3d0"],["Hitam","#141414"]] },
-
-  story: [
-    { date:"2019", title:"Pertama Kali Bertemu", text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
-    { date:"2021", title:"Menjalin Hubungan", text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
-    { date:"2026", title:"Lamaran", text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
-    { date:"2026", title:"Hari Pernikahan", text:"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." }
-  ],
 
   backgrounds: ["images/bg-1.jpg","images/bg-2.jpg","images/bg-3.jpg","images/bg-4.jpg","images/bg-5.jpg"],
   gallery: ["images/gallery-1.jpg","images/gallery-2.jpg","images/gallery-3.jpg","images/gallery-4.jpg","images/gallery-5.jpg","images/gallery-6.jpg"],
@@ -506,6 +479,7 @@ CONFIG.events.forEach((ev,i) => {
   const c = el('div','card rv '+(i%2?'right':'left'));
   c.append(el('p','label','Acara'), el('h2',null,ev.name), el('p','event-date',ev.date), el('p','event-time',ev.time));
   const v = el('div','venue'); v.append(el('strong',null,ev.place), el('p',null,ev.address)); c.append(v);
+  if (ev.embed) { const f=el('iframe','map'); f.src=ev.embed; f.title='Peta lokasi '+ev.name; f.loading='lazy'; f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin'; c.append(f); }
   const b = el('a','btn'); b.href=ev.maps; b.target='_blank'; b.rel='noopener'; b.innerHTML=ICON.pin; b.append('Lihat Lokasi'); c.append(b);
   $('#events').append(c);
 });
@@ -515,10 +489,6 @@ $('#calBtn').href='https://calendar.google.com/calendar/render?action=TEMPLATE&t
 
 /* Dress code */
 CONFIG.dressCode.colors.forEach(([n,hex]) => { const d=el('div'); const i=el('i'); i.style.background=hex; d.append(i,n); $('#swatches').append(d); });
-
-/* Kisah */
-CONFIG.story.forEach((s,i) => { const t=el('div','tl rv'); t.style.setProperty('--d',(i*.12)+'s');
-  t.append(el('small',null,s.date), el('h4',null,s.title), el('p',null,s.text)); $('#timeline').append(t); });
 
 /* Galeri + lightbox */
 let lbIndex = 0;
