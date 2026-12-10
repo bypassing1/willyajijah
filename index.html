@@ -38,10 +38,10 @@ button{font:inherit;color:inherit}
 
 /* ---------- Backdrop foto yang berganti per bagian ---------- */
 #backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#240710}
-#backdrop .layer{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;
-  filter:grayscale(1) contrast(1.05) brightness(.7);transition:opacity 1.4s var(--ease);animation:kenburns 26s ease-in-out infinite alternate}
+#backdrop .layer{position:absolute;inset:-4%;background-size:cover;background-position:center 22%;opacity:0;
+  filter:grayscale(1) contrast(1.05) brightness(.95);transition:opacity 1.4s var(--ease);animation:kenburns 26s ease-in-out infinite alternate}
 #backdrop .layer.on{opacity:1}
-#backdrop::before{content:"";position:absolute;inset:0;z-index:1;background:#7a1730;mix-blend-mode:multiply;opacity:.85}
+#backdrop::before{content:"";position:absolute;inset:0;z-index:1;background:#7a1730;mix-blend-mode:multiply;opacity:.6}
 #backdrop::after{content:"";position:absolute;inset:0;z-index:2;background:
   linear-gradient(180deg,rgba(30,4,10,.5) 0%,rgba(30,4,10,.1) 35%,rgba(30,4,10,.7) 100%)}
 @keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 /* ---------- Kolom konten ---------- */
 .wrap{position:relative;z-index:2;max-width:var(--col);margin:0 auto}
 section{padding:8px 18px;position:relative}
-#prayer,#couple,#event,#gallery-sec,#wishes-sec,#gift,#thanks,#events{display:flex;flex-direction:column;gap:16px}
+#prayer,#couple,#kisah,#event,#gallery-sec,#wishes-sec,#gift,#thanks,#events{display:flex;flex-direction:column;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:38px 24px;text-align:center;
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .card > .orn:last-child{margin-bottom:0}
@@ -81,8 +81,8 @@ p{color:var(--muted);font-size:.95rem}
 /* ---------- Cover ---------- */
 #cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
   transition:transform 1.1s var(--ease),opacity 1.1s}
-#cover .bgimg{position:absolute;inset:-4%;background:url(images/bg-1.jpg) center/cover;filter:grayscale(1) brightness(.5);animation:kenburns 30s ease-in-out infinite alternate}
-#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.75),rgba(40,6,14,.9));pointer-events:none}
+#cover .bgimg{position:absolute;inset:-4%;background:url(images/bg-1.jpg) center 22%/cover;filter:grayscale(1) brightness(.85);animation:kenburns 30s ease-in-out infinite alternate}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.45),rgba(40,6,14,.88));pointer-events:none}
 #cover .cover-inner{z-index:1}
 #cover.hide{transform:translateY(-100%);opacity:.4;pointer-events:none}
 .cover-inner{position:relative;max-width:var(--col);width:100%;padding:24px 28px 40px}
@@ -122,6 +122,11 @@ p{color:var(--muted);font-size:.95rem}
 .swatches{display:flex;justify-content:center;gap:16px;margin-top:20px}
 .swatches div{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 .72rem var(--sans);letter-spacing:.1em;color:var(--muted)}
 .swatches i{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold)}
+.story{display:flex;flex-direction:column;gap:22px;margin-top:10px;text-align:left}
+.story-item{border-left:1px solid var(--gold);padding-left:18px}
+.story-item b{display:block;font:400 1.5rem/1.1 var(--display);color:var(--gold-2)}
+.story-item h3{font-size:1.35rem;margin:4px 0 6px}
+.story-item p{font-size:.92rem}
 
 /* ---------- Galeri ---------- */
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
@@ -202,7 +207,7 @@ textarea{min-height:100px;resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important}
   .rv{transform:none;transition:opacity .4s}
-  #cover{transition:opacity .4s}#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.75),rgba(40,6,14,.9));pointer-events:none}
+  #cover{transition:opacity .4s}#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.45),rgba(40,6,14,.88));pointer-events:none}
 #cover .cover-inner{z-index:1}
 #cover.hide{transform:none;opacity:0}
   #dust{display:none}
@@ -296,6 +301,37 @@ textarea{min-height:100px;resize:vertical}
     <div class="card person rv right" id="brideCard"></div>
   </section>
 
+  <!-- KISAH KAMI -->
+  <section id="kisah" data-bg="1">
+    <div class="card rv">
+      <p class="label">Our Story</p>
+      <h2>Kisah Kami</h2>
+      <div class="story">
+        <div class="story-item rv">
+          <b>2015</b>
+          <h3>Awal Bertemu</h3>
+          <p class="italic">Semuanya bermula di tahun 2015. Dua jalan yang awalnya hanya sekadar berpapasan, perlahan saling mengenal tanpa pernah menyangka bahwa semesta sedang menyiapkan kisah yang panjang.</p>
+        </div>
+        <div class="story-item rv">
+          <b>2021</b>
+          <h3>Memilih Melangkah Bersama</h3>
+          <p class="italic">Setelah waktu menguji banyak hal dan membuat perasaan semakin jelas, pada tahun 2021 kami memutuskan untuk saling menggenggam dan menjalani hari sebagai sepasang kekasih.</p>
+        </div>
+        <div class="story-item rv">
+          <b>2026</b>
+          <h3>Mengikat Janji</h3>
+          <p class="italic">Tahun 2026 menjadi langkah penuh haru saat niat baik kami disatukan dalam ikatan lamaran—menguatkan keyakinan di hadapan keluarga bahwa kami siap menuju fase yang lebih serius.</p>
+        </div>
+        <div class="story-item rv">
+          <b>2027</b>
+          <h3>Menuju Selamanya</h3>
+          <p class="italic">Kini, di tahun 2027, kami melangkah ke pelaminan untuk menyempurnakan perjalanan panjang ini dalam ikatan pernikahan. Semoga cinta ini terus bertumbuh, saling menguatkan, dan menjadi rumah pulang selamanya.</p>
+        </div>
+      </div>
+      <p class="label" style="margin-top:22px">— Willy &amp; Ajijah</p>
+    </div>
+  </section>
+
   <!-- ACARA -->
   <section id="event" data-bg="3">
     <div class="card rv zoom">
@@ -315,9 +351,8 @@ textarea{min-height:100px;resize:vertical}
     <div id="events"></div>
     <div class="card rv">
       <p class="label">Dress Code</p>
-      <h2>Busana</h2>
-      <p class="italic" data-f="dressCode.note"></p>
-      <div class="swatches" id="swatches"></div>
+      <h2>Busana Bebas</h2>
+      <p class="italic">Tampil sesuai kenyamanan Anda. Kenakan busana terbaik versi Anda untuk turut merayakan hari bahagia kami.</p>
     </div>
   </section>
 
@@ -427,8 +462,7 @@ const CONFIG = {
   ],
 
 
-  dressCode: { note:"Kami mengundang Anda tampil elegan dengan nuansa warna berikut.",
-               colors:[["Burgundy","#6e1426"],["Krem","#efe3d0"],["Hitam","#141414"]] },
+  dressCode: { note:"Busana bebas.", colors:[] },
 
   backgrounds: ["images/bg-1.jpg","images/bg-2.jpg","images/bg-3.jpg","images/bg-4.jpg","images/bg-5.jpg"],
   gallery: ["images/gallery-1.jpg","images/gallery-2.jpg","images/gallery-3.jpg","images/gallery-4.jpg","images/gallery-5.jpg","images/gallery-6.jpg"],
@@ -493,8 +527,8 @@ CONFIG.dressCode.colors.forEach(([n,hex]) => { const d=el('div'); const i=el('i'
 /* Galeri + lightbox */
 let lbIndex = 0;
 CONFIG.gallery.forEach((src,i) => {
-  const b = el('button', i%3===0 ? 'wide rv zoom' : 'rv zoom'); b.type='button'; b.setAttribute('aria-label','Lihat foto '+(i+1));
-  b.style.setProperty('--d',((i%3)*.1)+'s');
+  const b = el('button', i===0 ? 'wide rv zoom' : 'rv zoom'); b.type='button'; b.setAttribute('aria-label','Lihat foto '+(i+1));
+  b.style.setProperty('--d',((i%2)*.1)+'s');
   const img = el('img'); img.src=src; img.alt='Foto '+(i+1); img.loading='lazy'; img.decoding='async'; b.append(img);
   b.onclick = () => openLb(i); $('#gallery').append(b);
 });
