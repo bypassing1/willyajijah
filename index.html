@@ -38,10 +38,10 @@ button{font:inherit;color:inherit}
 
 /* ---------- Backdrop foto yang berganti per bagian ---------- */
 #backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#240710}
-#backdrop .layer{position:absolute;inset:-4%;background-size:cover;background-position:center 22%;opacity:0;
-  filter:grayscale(1) contrast(1.05) brightness(.95);transition:opacity 1.4s var(--ease);animation:kenburns 26s ease-in-out infinite alternate}
+#backdrop .layer{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;
+  filter:grayscale(1) contrast(1.05) brightness(.7);transition:opacity 1.4s var(--ease);animation:kenburns 26s ease-in-out infinite alternate}
 #backdrop .layer.on{opacity:1}
-#backdrop::before{content:"";position:absolute;inset:0;z-index:1;background:#7a1730;mix-blend-mode:multiply;opacity:.6}
+#backdrop::before{content:"";position:absolute;inset:0;z-index:1;background:#7a1730;mix-blend-mode:multiply;opacity:.85}
 #backdrop::after{content:"";position:absolute;inset:0;z-index:2;background:
   linear-gradient(180deg,rgba(30,4,10,.5) 0%,rgba(30,4,10,.1) 35%,rgba(30,4,10,.7) 100%)}
 @keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
@@ -81,8 +81,8 @@ p{color:var(--muted);font-size:.95rem}
 /* ---------- Cover ---------- */
 #cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
   transition:transform 1.1s var(--ease),opacity 1.1s}
-#cover .bgimg{position:absolute;inset:-4%;background:url(images/bg-1.jpg) center 22%/cover;filter:grayscale(1) brightness(.85);animation:kenburns 30s ease-in-out infinite alternate}
-#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.45),rgba(40,6,14,.88));pointer-events:none}
+#cover .bgimg{position:absolute;inset:-4%;background:url(images/bg-1.jpg) center/cover;filter:grayscale(1) brightness(.5);animation:kenburns 30s ease-in-out infinite alternate}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.75),rgba(40,6,14,.9));pointer-events:none}
 #cover .cover-inner{z-index:1}
 #cover.hide{transform:translateY(-100%);opacity:.4;pointer-events:none}
 .cover-inner{position:relative;max-width:var(--col);width:100%;padding:24px 28px 40px}
@@ -207,7 +207,7 @@ textarea{min-height:100px;resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important}
   .rv{transform:none;transition:opacity .4s}
-  #cover{transition:opacity .4s}#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.45),rgba(40,6,14,.88));pointer-events:none}
+  #cover{transition:opacity .4s}#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(110,20,38,.75),rgba(40,6,14,.9));pointer-events:none}
 #cover .cover-inner{z-index:1}
 #cover.hide{transform:none;opacity:0}
   #dust{display:none}
@@ -465,7 +465,7 @@ const CONFIG = {
   dressCode: { note:"Busana bebas.", colors:[] },
 
   backgrounds: ["images/bg-1.jpg","images/bg-2.jpg","images/bg-3.jpg","images/bg-4.jpg","images/bg-5.jpg"],
-  gallery: ["images/gallery-1.jpg","images/gallery-2.jpg","images/gallery-3.jpg","images/gallery-4.jpg","images/gallery-5.jpg","images/gallery-6.jpg"],
+  gallery: ["images/gallery-01-wide.jpg","images/gallery-02.jpg","images/gallery-03.jpg","images/gallery-04-wide.jpg","images/gallery-05.jpg","images/gallery-06.jpg","images/gallery-07-wide.jpg","images/gallery-08.jpg","images/gallery-09.jpg","images/gallery-10-wide.jpg"],
 
   accounts: [
     { bank:"BCA", number:"1234567890", owner:"Willy Muhammad" },
@@ -527,7 +527,7 @@ CONFIG.dressCode.colors.forEach(([n,hex]) => { const d=el('div'); const i=el('i'
 /* Galeri + lightbox */
 let lbIndex = 0;
 CONFIG.gallery.forEach((src,i) => {
-  const b = el('button', i===0 ? 'wide rv zoom' : 'rv zoom'); b.type='button'; b.setAttribute('aria-label','Lihat foto '+(i+1));
+  const b = el('button', src.includes('-wide') ? 'wide rv zoom' : 'rv zoom'); b.type='button'; b.setAttribute('aria-label','Lihat foto '+(i+1));
   b.style.setProperty('--d',((i%2)*.1)+'s');
   const img = el('img'); img.src=src; img.alt='Foto '+(i+1); img.loading='lazy'; img.decoding='async'; b.append(img);
   b.onclick = () => openLb(i); $('#gallery').append(b);
