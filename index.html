@@ -198,15 +198,26 @@ textarea{min-height:100px;resize:vertical}
 .rv.right{transform:translateX(30px)}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- Desktop: foto di kiri, undangan di kanan ---------- */
+/* ---------- Desktop: foto penuh di belakang, konten di tengah ---------- */
 .side{display:none}
 @media (min-width:900px){
-  .wrap{margin-right:0;margin-left:auto;background:rgba(36,7,15,.45);min-height:100vh;box-shadow:-30px 0 60px rgba(20,2,6,.5)}
-  .side{display:flex;position:fixed;left:0;top:0;bottom:0;right:var(--col);z-index:2;flex-direction:column;justify-content:flex-end;padding:0 0 9vh 7vw}
-  .side h1{font-size:clamp(3.5rem,6vw,6rem)}
-  .dock{left:calc(100% - var(--col)/2)}
-  .toast{left:calc(100% - var(--col)/2)}
-  #cover .cover-inner{max-width:520px}
+  .wrap{max-width:none}
+  section{padding:14px 6vw;display:flex;flex-direction:column;align-items:center;gap:28px}
+  section > .card{margin:0}
+  #prayer,#couple,#kisah,#film-sec,#event,#gallery-sec,#wishes-sec,#gift,#thanks,#events{gap:28px}
+  #events{gap:28px;width:100%;max-width:760px}
+  #events > .card{width:100%;max-width:none;margin:0;padding:52px 48px}
+  section > .card{width:100%;max-width:760px;padding:52px 48px}
+  #home{min-height:100vh;justify-content:center;padding:0 6vw 12vh}
+  #home .label{font-size:.95rem;letter-spacing:.45em}
+  .home-names{font-size:clamp(5rem,7.5vw,8rem);margin:14px 0 6px}
+  .home-date{font-size:1.4rem;letter-spacing:.6em}
+  #home .swipe{margin-top:9vh}
+  #backdrop .layer{background-position:center 30%}
+  #couple{display:grid;grid-template-columns:repeat(2,minmax(0,366px));justify-content:center;gap:28px}
+  #couple > .card:first-child{grid-column:1/-1;max-width:760px;justify-self:center}
+  #couple > .card.person{max-width:none;margin:0}
+  #cover .cover-inner{max-width:560px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -457,7 +468,7 @@ textarea{min-height:100px;resize:vertical}
    ========================================================= */
 const CONFIG = {
   couple: ["Willy", "Ajijah"],
-  dateISO: "2027-01-09T09:00:00+07:00",
+  dateISO: "2027-01-09T10:00:00+07:00",
   dateShort: "09 . 01 . 2027",
   quote: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
   quoteSource: "QS. Ar-Rum : 21",
@@ -468,8 +479,8 @@ const CONFIG = {
            photo:"images/bride.jpg", instagram:"" },
 
   events: [
-    { name:"Akad Nikah", date:"Sabtu, 09 Januari 2027", time:"09.00 WIB – Selesai",
-      start:"20270109T020000Z", end:"20270109T050000Z",           // UTC (WIB - 7 jam), untuk kalender
+    { name:"Akad Nikah", date:"Sabtu, 09 Januari 2027", time:"10.00 WIB – Selesai",
+      start:"20270109T030000Z", end:"20270109T060000Z",           // UTC (WIB - 7 jam), untuk kalender
       place:"Kp. Kebalen Kelapa 3", address:"RT 002/RW 001, Kel. Kebalen, Kec. Babelan, Bekasi",
       maps:"https://maps.google.com/?q=-6.17539,107.043537",
       embed:"https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3966.666444954312!2d107.043537!3d-6.175389999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMTAnMzEuNCJTIDEwN8KwMDInMzYuNyJF!5e0!3m2!1sen!2sid!4v1796308833127!5m2!1sen!2sid" }
