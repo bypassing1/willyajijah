@@ -123,6 +123,9 @@ p{color:var(--muted);font-size:.95rem}
 .swatches div{display:flex;flex-direction:column;align-items:center;gap:8px;font:400 .72rem var(--sans);letter-spacing:.1em;color:var(--muted)}
 .swatches i{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold)}
 .film{position:relative;margin:14px auto 0;max-width:340px;aspect-ratio:9/16;border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid var(--gold);padding:5px;background:rgba(42,9,17,.4)}
+.film-play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;border:1px solid var(--gold);background:rgba(42,9,17,.55);color:var(--gold);display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(2px)}
+.film-play svg{width:26px;height:26px;margin-left:4px}
+.film.paused .film-play{display:flex}
 .film video{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 14px 14px;display:block}
 .story{display:flex;flex-direction:column;gap:22px;margin-top:10px;text-align:left}
 .story-item{border-left:1px solid var(--gold);padding-left:18px}
@@ -363,7 +366,7 @@ textarea{min-height:100px;resize:vertical}
     <div class="card rv zoom">
       <p class="label">Our Film</p>
       <h2>Sepenggal Cerita</h2>
-      <div class="film"><video id="film" src="film.mp4" poster="images/film-poster.jpg" muted loop playsinline preload="metadata"></video></div>
+      <div class="film"><video id="film" poster="images/film-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto"><source src="film.mp4" type="video/mp4"></video><button class="film-play" id="filmPlay" type="button" aria-label="Putar video"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
     </div>
   </section>
 
@@ -590,8 +593,13 @@ const secIO = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecti
 document.querySelectorAll('section[data-bg]').forEach(s => secIO.observe(s));
 
 /* Film: putar otomatis saat terlihat */
-const film=$('#film');
-new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) film.play().catch(()=>{}); else film.pause(); }),{threshold:.35}).observe(film);
+const film=$('#film'), filmBox=film.parentElement; film.muted=true; film.defaultMuted=true;
+const showPaused=()=>filmBox.classList.toggle('paused', film.paused);
+film.addEventListener('play',showPaused); film.addEventListener('pause',showPaused);
+const tryPlay=()=>{ const p=film.play(); if(p) p.then(showPaused).catch(showPaused); };
+$('#filmPlay').onclick=tryPlay; film.onclick=()=>film.paused?tryPlay():film.pause();
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) tryPlay(); else film.pause(); }),{threshold:.35}).observe(film);
+setTimeout(showPaused,1500);
 
 /* Animasi muncul */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
